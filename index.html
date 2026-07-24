@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cold — Casey Cumberledge, Roblox Developer</title>
+<meta name="description" content="Roblox scripting and systems work by Cold — MMO architecture, DataStores, combat, economy, and UI. Available for freelance builds.">
+<link rel="icon" type="image/png" href="assets/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+
+<noscript><style>#preloader{display:none!important}body{overflow:visible!important}</style></noscript>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="crystal" viewBox="0 0 100 100">
+      <polygon points="50,50 50,8 86.4,29" class="facet f1"/>
+      <polygon points="50,50 86.4,29 86.4,71" class="facet f2"/>
+      <polygon points="50,50 86.4,71 50,92" class="facet f3"/>
+      <polygon points="50,50 50,92 13.6,71" class="facet f4"/>
+      <polygon points="50,50 13.6,71 13.6,29" class="facet f5"/>
+      <polygon points="50,50 13.6,29 50,8" class="facet f6"/>
+    </symbol>
+    <filter id="frostNoise" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.34  0 0 0 0 0.83  0 0 0 0 1  0 0 0 0.5 0"/>
+    </filter>
+    <filter id="grainNoise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="14" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="preloader">
+  <div class="preloader-panel top"></div>
+  <div class="preloader-panel bottom"></div>
+  <div class="preloader-content">
+    <div class="preloader-avatar-wrap">
+      <img class="preloader-avatar" src="assets/avatar.png" alt="Cold">
+    </div>
+    <div class="preloader-word">
+      <span style="--i:0">C</span><span style="--i:1">O</span><span style="--i:2">L</span><span style="--i:3">D</span>
+    </div>
+    <div class="preloader-meter">
+      <span id="loadPercent">0</span><span class="preloader-percent-sign">%</span>
+    </div>
+    <div class="load-bar"><div class="load-bar-fill" id="loadBarFill"></div></div>
+  </div>
+</div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="ice-field" id="iceField"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Home">
+    <img class="brand-mark" src="assets/avatar.png" alt="Cold">
+    <span class="brand-text">COLD<span class="brand-dim">Casey Cumberledge</span></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#work">Work</a>
+    <a href="#capabilities">What I ship</a>
+    <a href="#rates">Rates</a>
+    <a href="#start">Start a build</a>
+    <a class="nav-cta magnetic" href="https://caseycumberledge.github.io/caseys-portfolio/" target="_blank" rel="noopener">Full portfolio ↗</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow">Roblox Developer — known as Cold</p>
+    <h1 class="hero-title split" data-split-mode="line">I build worlds that run cold.</h1>
+    <p class="hero-sub reveal-up">Six years across Luau, C#, and Unreal — If your project needs systems that hold up past the first playtest, that's the work I do.</p>
+    <div class="hero-actions reveal-up">
+      <a href="#work" class="btn btn-primary magnetic"><span>See the work</span></a>
+      <a href="#start" class="btn btn-ghost magnetic"><span>Hire for a project</span></a>
+    </div>
+  </div>
+  <div class="hero-mark reveal-up">
+    <div class="hero-portrait-wrap">
+      <img class="hero-portrait" src="assets/avatar.png" alt="Cold, Roblox avatar">
+      <svg class="hero-accent a" viewBox="0 0 100 100"><use href="#crystal"/></svg>
+      <svg class="hero-accent b" viewBox="0 0 100 100"><use href="#crystal"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="section skills" id="skills">
+  <p class="eyebrow center">Working stack</p>
+  <div class="skills-strip" id="skillsStrip">
+    <div class="skills-track">
+      <span class="skill-chip">Luau</span>
+      <span class="skill-chip">DataStoreService</span>
+      <span class="skill-chip">RemoteEvents</span>
+      <span class="skill-chip">Server-Authoritative Combat</span>
+      <span class="skill-chip">MemoryStore</span>
+      <span class="skill-chip">Class &amp; Ability Systems</span>
+      <span class="skill-chip">Auction House Economies</span>
+      <span class="skill-chip">Guild &amp; Siege Systems</span>
+      <span class="skill-chip">UI/UX</span>
+      <span class="skill-chip">Unity C#</span>
+      <span class="skill-chip">Unreal Engine 5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- PROJECTS SECTION START — everything between here                 -->
+<!-- ================================================================ -->
+<section class="section" id="work">
+  <div class="section-head">
+    <p class="eyebrow center">Build log</p>
+    <h2 class="split">Recent worlds</h2>
+  </div>
+
+  <div class="filter-bar reveal-up" role="group" aria-label="Filter projects by category">
+    <button class="filter-pill active" data-filter="all">All</button>
+    <button class="filter-pill" data-filter="shipped">Shipped</button>
+    <button class="filter-pill" data-filter="wip">Work in progress</button>
+    <button class="filter-pill" data-filter="prototype">Prototypes</button>
+    <button class="filter-pill" data-filter="contract">Contract work</button>
+  </div>
+
+  <div class="work-grid">
+
+    <!-- ---------------------------------------------------- -->
+    <!-- CARD START: Vale of Fire                              -->
+    <!-- ---------------------------------------------------- -->
+    <article class="work-card glass-panel reveal-up" data-category="wip">
+      <div class="work-head">
+        <span class="cat-badge cat-wip">Work in progress</span>
+        <h3>Vale of Fire</h3>
+      </div>
+      <p class="work-desc">Open-world class-based PvPvE MMO built around a frozen valley and an active volcano. After the rest of the scripting team moved on, I took over as sole developer and am rebuilding the core architecture — networking, data persistence, and combat — from the ground up.</p>
+      <div class="tag-row">
+        <span class="tag">MMO Architecture</span>
+        <span class="tag">DataStores</span>
+        <span class="tag">Combat Systems</span>
+        <span class="tag">Solo Rebuild</span>
+      </div>
+      <div class="gallery">
+        <button class="gallery-item" data-type="image" data-caption="Vale of Fire — work in progress. The frozen valley zone, currently mid-rebuild after a full architecture rescript.">
+          <span class="gallery-fallback"><svg viewBox="0 0 100 100"><use href="#crystal"/></svg></span>
+          <img class="gallery-media" src="assets/vale-of-fire-1.png" alt="" loading="lazy" onerror="this.style.display='none'">
+          <span class="gallery-frost"></span>
+          <span class="gallery-caption">The frozen valley zone, mid-rebuild</span>
+        </button>
+        <button class="gallery-item" data-type="video" data-caption="Vale of Fire — early combat prototype. Server-authoritative hit registration for the class ability system.">
+          <span class="gallery-fallback"><svg viewBox="0 0 100 100"><use href="#crystal"/></svg></span>
+          <video class="gallery-media" src="assets/vale-of-fire-combat.mp4" muted preload="metadata" onerror="this.style.display='none'"></video>
+          <span class="gallery-frost"></span>
+          <span class="gallery-caption">Early combat prototype (video)</span>
+        </button>
+        <button class="gallery-item" data-type="video" data-caption="Vale of Fire — early quest system.">
+          <span class="gallery-fallback"><svg viewBox="0 0 100 100"><use href="#crystal"/></svg></span>
+          <video class="gallery-media" src="assets/vale-of-fire-quests.mp4" muted preload="metadata" onerror="this.style.display='none'"></video>
+          <span class="gallery-frost"></span>
+          <span class="gallery-caption">Early quest prototype (video)</span>
+        </button>
+      </div>
+    </article>
+    <!-- CARD END: Vale of Fire -->
+
+    <!-- ---------------------------------------------------- -->
+    <!-- CARD START: CBRO → CBR transition                     -->
+    <!-- ---------------------------------------------------- -->
+    <article class="work-card glass-panel reveal-up" data-category="contract">
+      <div class="work-head">
+        <span class="cat-badge cat-contract">Contract work</span>
+        <h3>CBRO → CBR transition</h3>
+      </div>
+      <p class="work-desc">Brought on to help move the game from its CBRO build into CBR, developing the baseline scripting the alpha release was built on.</p>
+      <div class="tag-row">
+        <span class="tag">Alpha Baseline</span>
+        <span class="tag">Migration</span>
+      </div>
+      <div class="gallery">
+        <button class="gallery-item" data-type="image" data-caption="CBRO to CBR transition — baseline scripting work for the alpha release.">
+          <span class="gallery-fallback"><svg viewBox="0 0 100 100"><use href="#crystal"/></svg></span>
+          <img class="gallery-media" src="assets/cbro-cbr-1.png" alt="" loading="lazy" onerror="this.style.display='none'">
+          <span class="gallery-frost"></span>
+          <span class="gallery-caption">Alpha baseline, in editor</span>
+        </button>
+      </div>
+    </article>
+    <!-- CARD END: CBRO → CBR transition -->
+
+    <!-- ---------------------------------------------------- -->
+    <!-- CARD START: Cube simulator (placeholder prototype)    -->
+    <!-- ---------------------------------------------------- -->
+    <article class="work-card glass-panel reveal-up" data-category="prototype">
+      <div class="work-head">
+        <span class="cat-badge cat-prototype">Prototype</span>
+        <h3>Cube simulator</h3>
+      </div>
+      <p class="work-desc">A high-action fast paced game about clicking cubes before they vanished.</p>
+      <div class="gallery">
+        <button class="gallery-item" data-type="video" data-caption="Cube Games emote system">
+          <span class="gallery-fallback"><svg viewBox="0 0 100 100"><use href="#crystal"/></svg></span>
+          <video class="gallery-media" src="assets/cube-game-emote.mp4" muted preload="metadata" onerror="this.style.display='none'"></video>
+          <span class="gallery-frost"></span>
+          <span class="gallery-caption">Custom scritped emote and UI system</span>
+        </button>
+        <button class="gallery-item" data-type="video" data-caption="Testing falling off the map in Cube Game">
+          <span class="gallery-fallback"><svg viewBox="0 0 100 100"><use href="#crystal"/></svg></span>
+          <video class="gallery-media" src="assets/cube-game-fall.mp4" muted preload="metadata" onerror="this.style.display='none'"></video>
+          <span class="gallery-frost"></span>
+          <span class="gallery-caption">Falling animation</span>
+        </button>
+      </div>
+    </article>
+    <!-- CARD END: Cube simulator -->
+
+    <!-- ---------------------------------------------------- -->
+    <!-- CARD START: Project name (placeholder shipped)        -->
+    <!-- ---------------------------------------------------- -->
+    <article class="work-card glass-panel reveal-up" data-category="shipped">
+      <div class="work-head">
+        <span class="cat-badge cat-shipped">Shipped</span>
+        <h3>Build To Survive The Yappers</h3>
+      </div>
+      <p class="work-desc">Built a simulator game in less then 2 weeks fully scripted and UI developed Build To Survive The Yappers.</p>
+      <div class="gallery">
+        <button class="gallery-item" data-type="image" data-caption="Finished product — https://www.roblox.com/games/107357309820295/Build-To-Survive-The-Yappers">
+          <span class="gallery-fallback"><svg viewBox="0 0 100 100"><use href="#crystal"/></svg></span>
+          <img class="gallery-media" src="assets/shipped-1.png" alt="" loading="lazy" onerror="this.style.display='none'">
+          <span class="gallery-frost"></span>
+          <span class="gallery-caption">Not the most amazing project I have done, but the one I have done from fully scripting from nothing to finished.</span>
+        </button>
+      </div>
+    </article>
+    <!-- CARD END: Project name -->
+
+  </div>
+</section>
+<!-- ================================================================ -->
+<!-- PROJECTS SECTION END                                              -->
+<!-- ================================================================ -->
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">&#8249;</button>
+  <div class="lightbox-inner">
+    <div class="lightbox-media" id="lightboxMedia"></div>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">&#8250;</button>
+</div>
+
+<section class="section section-alt" id="capabilities">
+  <div class="section-head">
+    <p class="eyebrow center">What I ship</p>
+    <h2 class="split">The parts clients usually need most</h2>
+  </div>
+
+  <div class="accordion glass-panel reveal-up">
+    <div class="accordion-item is-open">
+      <button class="accordion-trigger" aria-expanded="true">
+        <svg class="accordion-icon" viewBox="0 0 100 100"><use href="#crystal"/></svg>
+        <span>Networking &amp; persistence</span>
+        <svg class="accordion-caret" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="accordion-panel">
+        <p>Server-authoritative RemoteEvents, DataStore and MemoryStore setups that don't lose player progress under load.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" aria-expanded="false">
+        <svg class="accordion-icon" viewBox="0 0 100 100"><use href="#crystal"/></svg>
+        <span>Combat &amp; class systems</span>
+        <svg class="accordion-caret" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="accordion-panel">
+        <p>Ability kits, cooldown and status logic, hit registration that stays fair for every player on the server.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" aria-expanded="false">
+        <svg class="accordion-icon" viewBox="0 0 100 100"><use href="#crystal"/></svg>
+        <span>Economy &amp; trading</span>
+        <svg class="accordion-caret" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="accordion-panel">
+        <p>Auction houses, crafting chains, and gamepass monetization built to resist duplication exploits.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" aria-expanded="false">
+        <svg class="accordion-icon" viewBox="0 0 100 100"><use href="#crystal"/></svg>
+        <span>UI &amp; UX</span>
+        <svg class="accordion-caret" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="accordion-panel">
+        <p>GuiObject interfaces that read clearly on phone, tablet, and desktop without three separate layouts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rates">
+  <div class="section-head">
+    <p class="eyebrow center">Rates</p>
+    <h2 class="split">Pay however's easiest</h2>
+    <p class="section-sub reveal-up">Cash keeps things simple. Robux works too — Roblox takes a cut on transfers, so Robux jobs carry a 30% markup on top of the DevEx-equivalent price to cover it. Type in a job price to see both.</p>
+  </div>
+
+  <div class="calc glass-panel reveal-up">
+    <div class="calc-input">
+      <label for="jobPrice">Job price (USD)</label>
+      <div class="calc-input-row">
+        <span class="calc-dollar">$</span>
+        <input type="number" id="jobPrice" inputmode="decimal" min="0" step="1" value="10" aria-describedby="calcNote">
+      </div>
+    </div>
+    <div class="calc-results">
+      <div class="calc-card">
+        <p class="calc-label">PayPal</p>
+        <p class="calc-value" id="cashOut">$10.00</p>
+        <p class="calc-fine">No markup</p>
+      </div>
+      <div class="calc-card calc-card-accent">
+        <p class="calc-label">Robux</p>
+        <p class="calc-value" id="robuxOut">5,098</p>
+        <p class="calc-fine"><span id="baseRobuxOut">3,922</span> Robux at the DevEx rate, +30%</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="calc-note reveal-up" id="calcNote">Robux math is pinned to the DevEx rate from <a href="https://romonitorstats.com/devex-calculator/" target="_blank" rel="noopener">RoMonitor Stats</a> at the time this site was built. Rates drift — worth a quick check before sending a large amount.</p>
+  <p class="calc-cheap reveal-up">Small jobs — quick scripts, bug fixes, one-off tweaks — are always priced fairly for cash, no minimum.</p>
+</section>
+
+<section class="section start" id="start">
+  <div class="start-inner reveal-up">
+    <svg class="start-crystal" viewBox="0 0 100 100"><use href="#crystal"/></svg>
+    <p class="eyebrow center">Start a build</p>
+    <h2 class="split">Have a Roblox project that needs to actually ship?</h2>
+    <p class="section-sub">Send over what you're building and what's broken or missing. I'll tell you honestly whether it's a quick fix or a bigger rebuild.</p>
+    <div class="hero-actions">
+      <a href="mailto:cumberledgecaseyjobs@gmail.com?subject=Roblox%20project" class="btn btn-primary magnetic"><span>Email me</span></a>
+      <a href="https://caseycumberledge.github.io/caseys-portfolio/" target="_blank" rel="noopener" class="btn btn-ghost magnetic"><span>View full portfolio ↗</span></a>
+    </div>
+
+    <div class="discord-card glass-panel reveal-up">
+      <svg class="discord-icon" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 10C28 10 14 23 14 46c0 25 15 42 36 42s36-17 36-42C86 23 72 10 50 10z"/>
+        <circle class="discord-eye" cx="36" cy="47" r="7"/>
+        <circle class="discord-eye" cx="64" cy="47" r="7"/>
+        <path class="discord-mouth" d="M37 63q13 9 26 0" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+      <div class="discord-info">
+        <p class="discord-label">Add me on Discord</p>
+        <p class="discord-name">coldishere</p>
+        <p class="discord-id">ID 160944555837882368</p>
+      </div>
+      <div class="discord-actions">
+        <a class="btn btn-ghost magnetic" href="https://discord.com/users/160944555837882368" target="_blank" rel="noopener"><span>Open Discord</span></a>
+        <button class="btn btn-ghost magnetic" id="discordCopy" type="button"><span>Copy username</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>&copy; <span id="year"></span> Cold (Casey Cumberledge). Built for Roblox, hosted on GitHub Pages. <a href="https://www.roblox.com/users/147072882/profile" target="_blank" rel="noopener">Cold on Roblox ↗</a></p>
+</footer>
+
+<div class="fab-container" id="fabContainer">
+  <div class="fab-menu" id="fabMenu">
+    <a class="fab-item" href="#start"><span>Start a build</span></a>
+    <a class="fab-item" href="#rates"><span>Rates</span></a>
+    <a class="fab-item" href="https://caseycumberledge.github.io/caseys-portfolio/" target="_blank" rel="noopener"><span>Full portfolio ↗</span></a>
+    <a class="fab-item" href="https://discord.com/users/160944555837882368" target="_blank" rel="noopener"><span>Discord</span></a>
+    <button class="fab-item fab-frost-toggle" id="frostToggle" type="button"><span>Frost: on</span></button>
+  </div>
+  <button class="fab-main magnetic" id="fabMain" aria-expanded="false" aria-label="Quick actions">
+    <svg class="fab-icon" viewBox="0 0 100 100"><use href="#crystal"/></svg>
+  </button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
